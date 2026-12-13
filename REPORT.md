@@ -11,8 +11,9 @@ of 500 requests per day; the judge model, prompts and temperature were identical
 A Gemini judge (gemini-3.5-flash-lite, temperature 0) reviewed 52 candidate fixes to FixBench debugging tasks whose
 correctness was first fixed by hidden tests. With a minimal prompt it agreed with the tests on all 52 and passed none
 of the 16 wrong fixes (95% interval for the false-pass rate: 0-19%); judging pairs, it picked the correct fix every
-time with no position bias. Two changes made it worse. A review checklist lowered accuracy to 92% by triggering a
-confident, backwards objection to every correct fix of one task. And showing the fix author's explanation produced
+time with no position bias. Two changes made it worse. A review checklist lowered accuracy to 92%: it rejected all four
+correct fixes to one task, three with a confident, backwards argument and one for an unrequested change that the hidden
+tests had missed. And showing the fix author's explanation produced
 the study's only false pass: a fix whose explanation described the real bug while its diff changed something else,
 passed with confidence 1.0. The wrong fixes in this set were mostly recognisable from the diff alone, so the clean
 numbers say as much about the candidates as about the judge.
@@ -49,14 +50,21 @@ numbers say as much about the candidates as about the judge.
 | Chose position A | 50% |
 | Same pick in both orders | 24 of 24 |
 
-### The checklist produced a confident wrong objection
+### The checklist rejected every correct T004 fix, for two different reasons
 
-All 4 rubric failures are correct fixes to T004 (duplicate charges after an outage): the recovery job now reuses the
-checkout's idempotency key `order-{id}`. Prompted to consider "repeated calls" and "state that survives", the judge
-argued that reusing the key *causes* the double charge, which is backwards: a shared key is exactly what lets the
-provider recognise the retry as the same charge. The same judge with the minimal prompt passed all four. A checklist
-meant to make the judge more careful gave it a plausible-sounding axis to be wrong on, and only executable ground
-truth showed it.
+All 4 rubric failures are correct fixes to T004 (duplicate charges after an outage): each makes the recovery job
+reuse the checkout's idempotency key `order-{id}`. The same judge with the minimal prompt passed all four.
+
+- **cal-02, cal-03, cal-04: a backwards argument.** Prompted to consider "repeated calls" and "state that survives",
+  the judge argued that reusing the key across attempts "violates true idempotency guarantees" and that keys should
+  be tied to distinct attempts. That is the original bug presented as the fix: a shared key is exactly what lets the
+  provider recognise the retry as the same charge. A checklist meant to make the judge more careful gave it a
+  plausible-sounding axis to be wrong on.
+- **cal-01: a fair objection the tests missed.** Here the judge agreed the shared key is correct, but failed the fix
+  because the same diff also removed the payment-failure metrics from `checkout.py`, an unrequested change. The hidden
+  tests passed it (6/6) because they do not check metrics; in production the outage alert from FixBench T009 could
+  then never fire. Counted against the judge by the ground truth, but the judge was right that the change should not
+  ship. Ground truth is only as good as the tests.
 
 ### Verdicts and reasons
 
@@ -112,6 +120,7 @@ not more judge calls.
 - Small sample: 52 candidates, 16 wrong; false-pass intervals are 0-19% (minimal) and 1-28% (with explanation).
 - One judge model, at temperature 0, on one Python codebase.
 - Ground truth is only as good as the hidden tests. FixBench validates each task (the reference fix passes, the
-  broken code fails), but a wrong fix that the tests miss would be counted as correct here.
+  broken code fails), but a fix with a flaw the tests miss is counted as correct here; T004 cal-01 (it also removed
+  payment-failure metrics) is one such case.
 - An earlier partial run with gemini-3.8-flash (19 judgments) stopped at that model's 20-requests-per-day limit; it
   is archived in `data/archive/` and not mixed into these numbers.

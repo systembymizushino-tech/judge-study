@@ -16,7 +16,8 @@ then asks an LLM judge (Gemini) to grade the same fixes under different conditio
 - **The only false pass came from the explanation:** a fix whose explanation named the real bug while its diff
   changed something else was rejected under both other prompts and passed with confidence 1.0 once the
   explanation was shown.
-- **The checklist backfired:** it led the judge to reject every correct fix to one task with a backwards argument.
+- **The checklist backfired:** the judge rejected all four correct fixes to one task, three with a backwards argument; the
+  fourth objection was fair (the fix also removed payment metrics), a flaw the hidden tests did not cover.
 - **Most wrong fixes were visible in the diff**, so subtler wrong fixes are the next step, not more judge calls.
 
 Built with an AI coding assistant; every number comes from `results/summary.json`.
