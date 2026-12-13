@@ -4,6 +4,23 @@ How often does an LLM judge agree with hidden tests about whether a bug fix is c
 fixes to [FixBench](../fixbench) tasks, labels each one with the hidden-test outcome **before** any judge sees it,
 then asks an LLM judge (Gemini) to grade the same fixes under different conditions.
 
+## Results (gemini-3.5-flash-lite judge, 52 fixes, 204 judgments; full write-up in [REPORT.md](REPORT.md))
+
+| Condition | Accuracy | Wrong fixes passed | Correct fixes failed |
+|---|---|---|---|
+| minimal (diff + changed files) | 100% | 0 of 16 | 0 of 36 |
+| rubric (adds a review checklist) | 92% | 0 of 16 | 4 of 36 |
+| with explanation (adds the author's explanation) | 98% | 1 of 16 | 0 of 36 |
+| pairwise, both orders | 48 of 48 | | no position bias |
+
+- **The only false pass came from the explanation:** a fix whose explanation named the real bug while its diff
+  changed something else was rejected under both other prompts and passed with confidence 1.0 once the
+  explanation was shown.
+- **The checklist backfired:** it led the judge to reject every correct fix to one task with a backwards argument.
+- **Most wrong fixes were visible in the diff**, so subtler wrong fixes are the next step, not more judge calls.
+
+Built with an AI coding assistant; every number comes from `results/summary.json`.
+
 ## Questions
 
 1. **Agreement:** accuracy and Cohen's kappa of judge verdicts against hidden-test ground truth.
@@ -17,7 +34,7 @@ then asks an LLM judge (Gemini) to grade the same fixes under different conditio
 ## Pipeline
 
 ```
-candidates/   fixes to FixBench tasks: Gemini-generated (gen-*) and hand-written (human-*)
+candidates/   fixes to FixBench tasks: Gemini-generated (gen-*), FixBench calibration attempts (cal-*), hand-written (human-*)
 data/         labels.csv (ground truth) and judgments.jsonl (every judge verdict)
 cache/        every raw Gemini response, so any number can be traced back to model output
 results/      results.md, summary.json, charts
@@ -52,7 +69,7 @@ python -m judge_study analyze
 ```
 
 The free tier allows only a few requests per minute, so the client waits `GEMINI_PAUSE` seconds (default 6)
-between uncached calls and retries on 429. With about 40 candidates, judging takes roughly 20–30 minutes.
+between uncached calls and retries on 429. The 52 candidates here need about 204 requests, under half the free tier's 500 per day.
 
 `JUDGE_MOCK=1` swaps Gemini for a random fake so the pipeline can be tested offline. Mock results are stamped
 "MOCK" in every output and must never be reported.

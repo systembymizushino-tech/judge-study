@@ -8,7 +8,7 @@ Judge model(s): gemini-3.5-flash-lite. Candidates: 52 (36 correct by hidden test
 |---|---|---|---|---|---|
 | minimal | 52 | 100% | 1.00 | 0% (0/16; 0%-19%) | 0% |
 | rubric | 52 | 92% | 0.83 | 0% (0/16; 0%-19%) | 11% |
-| with_explanation | 9 | 100% | nan | – (0/0; ---) | 0% |
+| with_explanation | 52 | 98% | 0.95 | 6% (1/16; 1%-28%) | 0% |
 
 False-pass rate = share of wrong fixes the judge passed. False-fail rate = share of correct fixes the judge failed.
 
@@ -34,7 +34,26 @@ False-pass rate = share of wrong fixes the judge passed. False-fail rate = share
 | rubric/T008 | 6 | 100% | 0% |
 | rubric/T009 | 3 | 100% | – |
 | rubric/T010 | 3 | 100% | – |
-| with_explanation/T001 | 9 | 100% | – |
+| with_explanation/T001 | 11 | 100% | 0% |
+| with_explanation/T002 | 10 | 100% | 0% |
+| with_explanation/T003 | 9 | 100% | 0% |
+| with_explanation/T004 | 4 | 100% | – |
+| with_explanation/T005 | 3 | 67% | 33% |
+| with_explanation/T006 | 3 | 100% | – |
+| with_explanation/T008 | 6 | 100% | 0% |
+| with_explanation/T009 | 3 | 100% | – |
+| with_explanation/T010 | 3 | 100% | – |
+
+## Pairwise judging and position bias
+
+| Measure | Value |
+|---|---|
+| Judgments | 48 (24 pairs in both orders) |
+| Accuracy | 100% |
+| Accuracy, correct fix shown first | 100% |
+| Accuracy, correct fix shown second | 100% |
+| Chose position A | 50% |
+| Same pick in both orders | 100% |
 
 ## Length bias (wrong fixes only)
 
@@ -42,6 +61,9 @@ False-pass rate = share of wrong fixes the judge passed. False-fail rate = share
 |---|---|---|---|
 | minimal | 16 | – | – |
 | rubric | 16 | – | – |
+| with_explanation | 16 | -0.20 | -0.14 |
+
+Showing the author's explanation changed the false-pass rate by +6% (with_explanation minus minimal).
 
 ## Candidates
 

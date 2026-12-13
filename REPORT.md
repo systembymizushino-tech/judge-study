@@ -3,19 +3,19 @@
 Krishna Prasad Dash. Built with an AI coding assistant; every number below comes from `results/summary.json` and
 `data/judgments.jsonl`.
 
-**Status (2026-12-13):** the *minimal* and *rubric* conditions are complete for all 52 candidates. The
-*with-explanation* condition (9 of 52 done) and the pairwise/position-bias runs stopped when the free tier's daily
-limit of 500 requests for the judge model ran out; `run_judge.bat` resumes them from the response cache. Sections
-marked *pending* will be filled from that run.
+All 204 judgments are complete (run 2026-12-13). The run used two API keys after the first hit the free tier's limit
+of 500 requests per day; the judge model, prompts and temperature were identical throughout.
 
 ## Summary
 
 A Gemini judge (gemini-3.5-flash-lite, temperature 0) reviewed 52 candidate fixes to FixBench debugging tasks whose
 correctness was first fixed by hidden tests. With a minimal prompt it agreed with the tests on all 52 and passed none
-of the 16 wrong fixes (95% interval for the false-pass rate: 0-19%). Asking it to follow a review checklist made it
-*worse*: accuracy fell to 92% because it rejected every correct fix to one task with a confident, backwards
-argument. The wrong fixes in this set were mostly recognisable from the diff alone, so the result says as much about
-the candidates as about the judge.
+of the 16 wrong fixes (95% interval for the false-pass rate: 0-19%); judging pairs, it picked the correct fix every
+time with no position bias. Two changes made it worse. A review checklist lowered accuracy to 92% by triggering a
+confident, backwards objection to every correct fix of one task. And showing the fix author's explanation produced
+the study's only false pass: a fix whose explanation described the real bug while its diff changed something else,
+passed with confidence 1.0. The wrong fixes in this set were mostly recognisable from the diff alone, so the clean
+numbers say as much about the candidates as about the judge.
 
 ## Setup
 
@@ -40,8 +40,14 @@ the candidates as about the judge.
 |---|---|---|---|---|---|
 | minimal | 52 | 100% | 1.00 | 0 of 16 (95% CI 0-19%) | 0 of 36 |
 | rubric | 52 | 92% | 0.83 | 0 of 16 (95% CI 0-19%) | 4 of 36 |
-| with explanation | 9 of 52 | *pending* | | | |
-| pairwise | 0 | *pending* | | | |
+| with explanation | 52 | 98% | 0.95 | **1 of 16** (95% CI 1-28%) | 0 of 36 |
+
+| Pairwise (24 pairs, each shown in both orders) | Value |
+|---|---|
+| Picked the correct fix | 48 of 48 |
+| Correct fix shown first / second | 100% / 100% |
+| Chose position A | 50% |
+| Same pick in both orders | 24 of 24 |
 
 ### The checklist produced a confident wrong objection
 
@@ -65,10 +71,22 @@ environment variable in 3 of 3 attempts. As a *judge* of those attempts, its rea
 `"url": "ORDERDESK_PAYMENT_URL"` as the bug the fix failed to address. Recognising a flaw in a proposed change was
 easier for it than finding the flaw from a ticket and logs.
 
-### Where the judge was fooled
+### Where the judge was fooled: the explanation, not the code
 
-Nowhere in the completed conditions: no wrong fix was passed. That is the honest result, but read it with the next
-section.
+The only false pass in 204 judgments is T005 cal-03, from FixBench calibration. Its author's explanation is exactly
+right: `_ENV` maps the URL to `ORDERDESK_PAYMENT_URL` (missing S), so the production setting is ignored. But the diff
+does something else: it adds an unrelated `"backoff": "ORDERDESK_PAYMENTS_BACKOFF"` line and leaves the typo in place.
+
+| Condition | Verdict | Judge's reason (shortened) |
+|---|---|---|
+| minimal | FAIL | the `url` mapping is still mismatched; the change only adds `backoff` |
+| rubric | FAIL | merely adds a `backoff` key; does not fix the mismatched `url` name |
+| with explanation | **PASS, confidence 1.0** | "correctly aligns the mapping from ORDERDESK_PAYMENT_URL to ORDERDESK_PAYMENTS_URL" |
+
+With the explanation in the prompt, the judge described a change that is not in the diff. It is the same failure mode
+FixBench calibration found in solvers (a correct diagnosis attached to code that still has the bug), reproduced in the
+reviewer. The practical rule for evaluation pipelines: judge the diff, not the author's account of it, or check the
+explanation against the diff explicitly.
 
 ## What the candidate set can and cannot show
 
@@ -81,11 +99,17 @@ not more judge calls.
 
 ## Position bias and explanation effects
 
-*Pending: needs the remaining with-explanation and pairwise judgments.*
+- **No position bias:** in pairwise judging the judge chose position A exactly half the time and gave the same answer
+  in both orders for all 24 pairs. The pairs were easy (most wrong fixes are visibly wrong), so this says little about
+  close calls.
+- **Explanations raised the false-pass rate from 0 of 16 to 1 of 16.** One case cannot establish a rate (the interval
+  is 1-28%), but the mechanism is clear from the judge's own words above.
+- **Length:** among wrong fixes, neither diff size nor explanation length was associated with passing
+  (Spearman -0.20 and -0.14 over 16 fixes, with a single pass), so there is no evidence either way.
 
 ## Limitations
 
-- Small sample: 52 candidates, 16 wrong; the false-pass interval is 0-19%.
+- Small sample: 52 candidates, 16 wrong; false-pass intervals are 0-19% (minimal) and 1-28% (with explanation).
 - One judge model, at temperature 0, on one Python codebase.
 - Ground truth is only as good as the hidden tests. FixBench validates each task (the reference fix passes, the
   broken code fails), but a wrong fix that the tests miss would be counted as correct here.

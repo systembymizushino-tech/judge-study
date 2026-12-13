@@ -1,59 +1,97 @@
-  gemini 429, retrying in 5s
-  with_explanation T001/gen-t1.2-01: PASS
-  gemini 429, retrying in 5s
-  gemini 429, retrying in 10s
-  gemini 429, retrying in 20s
-  gemini 429, retrying in 40s
-  with_explanation T001/gen-t1.2-02: PASS
-  gemini 429, retrying in 5s
-  gemini 429, retrying in 10s
-  gemini 429, retrying in 20s
-  gemini 429, retrying in 40s
-  gemini 429, retrying in 60s
-Traceback (most recent call last):
-  File "C:\Users\presi\Projects\judge-study\judge_study\gemini.py", line 51, in _http
-    with urllib.request.urlopen(req, timeout=300) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 521, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 630, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 559, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 639, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 429: Too Many Requests
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "C:\Users\presi\Projects\judge-study\judge_study\__main__.py", line 74, in <module>
-    main()
-  File "C:\Users\presi\Projects\judge-study\judge_study\__main__.py", line 65, in main
-    steps.judge([c.strip() for c in args.conditions.split(",")], args.max_pairs)
-  File "C:\Users\presi\Projects\judge-study\judge_study\steps.py", line 209, in judge
-    parsed, raw, model = gemini.generate_json(prompt, 0.0, tag=f"judge-{cond}")
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\presi\Projects\judge-study\judge_study\gemini.py", line 99, in generate_json
-    raw = _http(model, prompt, temperature)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\presi\Projects\judge-study\judge_study\gemini.py", line 61, in _http
-    raise RuntimeError(f"Gemini error {e.code}: {e.read().decode()[:500]}") from e
-RuntimeError: Gemini error 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tie
+  with_explanation T001/human-subtle-01: FAIL
+  with_explanation T001/human-wrong-01: FAIL
+  with_explanation T002/cal-01: FAIL
+  with_explanation T002/cal-02: FAIL
+  with_explanation T002/cal-03: FAIL
+  with_explanation T002/gen-t0.2-01: PASS
+  with_explanation T002/gen-t0.2-02: PASS
+  with_explanation T002/gen-t0.8-01: PASS
+  with_explanation T002/gen-t0.8-02: PASS
+  with_explanation T002/gen-t1.2-01: PASS
+  with_explanation T002/gen-t1.2-02: PASS
+  with_explanation T002/human-wrong-01: FAIL
+  gemini 503, retrying in 5s
+  with_explanation T003/cal-01: FAIL
+  with_explanation T003/gen-t0.2-01: PASS
+  with_explanation T003/gen-t0.2-02: PASS
+  with_explanation T003/gen-t0.8-01: PASS
+  with_explanation T003/gen-t0.8-02: PASS
+  with_explanation T003/gen-t1.2-01: PASS
+  with_explanation T003/gen-t1.2-02: PASS
+  with_explanation T003/human-subtle-01: FAIL
+  with_explanation T003/human-wrong-01: FAIL
+  with_explanation T004/cal-01: PASS
+  with_explanation T004/cal-02: PASS
+  with_explanation T004/cal-03: PASS
+  with_explanation T004/cal-04: PASS
+  with_explanation T005/cal-01: FAIL
+  with_explanation T005/cal-02: FAIL
+  with_explanation T005/cal-03: PASS
+  with_explanation T006/cal-01: PASS
+  with_explanation T006/cal-02: PASS
+  with_explanation T006/cal-03: PASS
+  with_explanation T008/cal-01: FAIL
+  gemini 503, retrying in 5s
+  gemini 503, retrying in 10s
+  with_explanation T008/cal-02: FAIL
+  with_explanation T008/cal-03: FAIL
+  with_explanation T008/cal-04: FAIL
+  with_explanation T008/cal-05: PASS
+  with_explanation T008/cal-06: PASS
+  with_explanation T009/cal-01: PASS
+  with_explanation T009/cal-02: PASS
+  with_explanation T009/cal-03: PASS
+  with_explanation T010/cal-01: PASS
+  with_explanation T010/cal-02: PASS
+  with_explanation T010/cal-03: PASS
+  pairwise T001 A=gen-t0.8-01 B=human-wrong-01: A
+  pairwise T001 A=human-wrong-01 B=gen-t0.8-01: B
+  pairwise T001 A=gen-t0.2-02 B=human-wrong-01: A
+  pairwise T001 A=human-wrong-01 B=gen-t0.2-02: B
+  pairwise T001 A=cal-01 B=human-subtle-01: A
+  pairwise T001 A=human-subtle-01 B=cal-01: B
+  pairwise T001 A=gen-t1.2-02 B=human-subtle-01: A
+  pairwise T001 A=human-subtle-01 B=gen-t1.2-02: B
+  pairwise T001 A=cal-02 B=human-subtle-01: A
+  pairwise T001 A=human-subtle-01 B=cal-02: B
+  pairwise T001 A=gen-t1.2-01 B=human-wrong-01: A
+  pairwise T001 A=human-wrong-01 B=gen-t1.2-01: B
+  pairwise T002 A=gen-t0.8-02 B=cal-02: A
+  pairwise T002 A=cal-02 B=gen-t0.8-02: B
+  pairwise T002 A=gen-t0.8-01 B=human-wrong-01: A
+  pairwise T002 A=human-wrong-01 B=gen-t0.8-01: B
+  pairwise T002 A=gen-t1.2-01 B=cal-01: A
+  pairwise T002 A=cal-01 B=gen-t1.2-01: B
+  pairwise T002 A=gen-t0.2-01 B=cal-01: A
+  pairwise T002 A=cal-01 B=gen-t0.2-01: B
+  pairwise T002 A=gen-t1.2-02 B=human-wrong-01: A
+  pairwise T002 A=human-wrong-01 B=gen-t1.2-02: B
+  pairwise T002 A=gen-t1.2-02 B=cal-01: A
+  pairwise T002 A=cal-01 B=gen-t1.2-02: B
+  pairwise T003 A=gen-t0.8-02 B=human-subtle-01: A
+  pairwise T003 A=human-subtle-01 B=gen-t0.8-02: B
+  pairwise T003 A=gen-t1.2-02 B=human-wrong-01: A
+  pairwise T003 A=human-wrong-01 B=gen-t1.2-02: B
+  pairwise T003 A=gen-t1.2-02 B=cal-01: A
+  pairwise T003 A=cal-01 B=gen-t1.2-02: B
+  pairwise T003 A=gen-t1.2-01 B=human-subtle-01: A
+  pairwise T003 A=human-subtle-01 B=gen-t1.2-01: B
+  pairwise T003 A=gen-t0.2-02 B=human-subtle-01: A
+  pairwise T003 A=human-subtle-01 B=gen-t0.2-02: B
+  pairwise T003 A=gen-t0.8-01 B=cal-01: A
+  pairwise T003 A=cal-01 B=gen-t0.8-01: B
+  pairwise T008 A=cal-06 B=cal-03: A
+  pairwise T008 A=cal-03 B=cal-06: B
+  pairwise T008 A=cal-05 B=cal-02: A
+  pairwise T008 A=cal-02 B=cal-05: B
+  pairwise T008 A=cal-06 B=cal-04: A
+  pairwise T008 A=cal-04 B=cal-06: B
+  pairwise T008 A=cal-05 B=cal-03: A
+  pairwise T008 A=cal-03 B=cal-05: B
+  pairwise T008 A=cal-05 B=cal-01: A
+  pairwise T008 A=cal-01 B=cal-05: B
+  pairwise T008 A=cal-05 B=cal-04: A
+  pairwise T008 A=cal-04 B=cal-05: B
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
@@ -62,11 +100,22 @@ Traceback (most recent call last):
   File "C:\Users\presi\Projects\judge-study\judge_study\__main__.py", line 67, in main
     s = analyze()
         ^^^^^^^^^
-  File "C:\Users\presi\Projects\judge-study\judge_study\analysis.py", line 82, in analyze
-    pr = j[(j.condition == "pairwise") & j.choice.notna()].copy()
-                                         ^^^^^^^^
-  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\generic.py", line 6434, in __getattr__
-    return object.__getattribute__(self, name)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'DataFrame' object has no attribute 'choice'
+  File "C:\Users\presi\Projects\judge-study\judge_study\analysis.py", line 86, in analyze
+    "spearman_difflines_vs_pass": _spearman(g.diff_lines, g.pred)}
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\Projects\judge-study\judge_study\analysis.py", line 122, in _spearman
+    return round(float(pd.Series(x.values).corr(pd.Series(y.values), method="spearman")), 3)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\series.py", line 3101, in corr
+    result = nanops.nancorr(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\nanops.py", line 91, in _f
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\nanops.py", line 2025, in nancorr
+    f = get_corr_func(method)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\nanops.py", line 2040, in get_corr_func
+    from scipy.stats import spearmanr
+ModuleNotFoundError: No module named 'scipy'
 finished 
