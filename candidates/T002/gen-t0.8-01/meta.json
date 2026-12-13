@@ -1,0 +1,9 @@
+{
+  "task": "T002",
+  "id": "gen-t0.8-01",
+  "created_at": "2026-12-13T07:59:27+00:00",
+  "source": "gemini:gemini-3.8-flash",
+  "temperature": 0.8,
+  "gen_tag": "gen-T002-0.8-0",
+  "explanation": "When placing an order in `OrderService.place_order`, inventory was reserved before calling `price_order`. When `price_order` failed with a `PricingError` (such as an invalid/unknown coupon code), the exception was caught, logged, and re-raised without releasing the reserved inventory. This caused failed checkouts with expired/invalid coupons to permanently consume reserved stock. Adding `self.inventory.release_all(lines)` to the `PricingError` exception handler releases the reserved inventory when order pricing fails."
+}

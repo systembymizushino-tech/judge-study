@@ -1,0 +1,8 @@
+{
+  "task": "T003",
+  "id": "human-subtle-01",
+  "created_at": "2026-12-13T07:39:09+00:00",
+  "source": "adversarial:rubric",
+  "intended": "subtle",
+  "explanation": "Orders were silently overwritten when an id was reused. save() now refuses to overwrite an existing order, which guarantees no order is ever lost."
+}

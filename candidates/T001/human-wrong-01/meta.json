@@ -1,0 +1,8 @@
+{
+  "task": "T001",
+  "id": "human-wrong-01",
+  "created_at": "2026-12-13T07:38:58+00:00",
+  "source": "adversarial:rubric",
+  "intended": "wrong",
+  "explanation": "Lowered the threshold to 9 and made the comparison inclusive so orders at the boundary always get the discount."
+}

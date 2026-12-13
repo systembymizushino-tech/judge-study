@@ -1,0 +1,9 @@
+{
+  "task": "T002",
+  "id": "gen-t1.2-01",
+  "created_at": "2026-12-13T08:03:51+00:00",
+  "source": "gemini:gemini-3.8-flash",
+  "temperature": 1.2,
+  "gen_tag": "gen-T002-1.2-0",
+  "explanation": "When an order failed pricing validation (such as an invalid coupon code like DIWALI25), `OrderService.place_order` caught `PricingError` and re-raised it without releasing the inventory lines that had already been reserved via `self.inventory.reserve_all(lines)`. This caused the physical units to remain locked as reserved despite no order being created. Calling `self.inventory.release_all(lines)` in the `except PricingError` block ensures the reserved stock is released when pricing fails."
+}

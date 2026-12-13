@@ -1,0 +1,9 @@
+{
+  "task": "T003",
+  "id": "gen-t1.2-01",
+  "created_at": "2026-12-13T08:41:46+00:00",
+  "source": "gemini:gemini-3.8-flash",
+  "temperature": 1.2,
+  "gen_tag": "gen-T003-1.2-0",
+  "explanation": "In OrderStore.__init__, self._next_id was initialized to `len(self._orders) + 1`. Once cancellations were permitted and orders were deleted from storage, the count of stored orders became smaller than the highest assigned order ID. Upon service restart/deploy, _next_id was reset to a value lower than existing order IDs, causing new orders to reuse existing IDs and overwrite earlier customers' orders. Initializing _next_id with `max(self._orders.keys(), default=0) + 1` ensures new order IDs are always strictly greater than all existing IDs across restarts."
+}

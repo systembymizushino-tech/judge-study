@@ -1,0 +1,9 @@
+{
+  "task": "T002",
+  "id": "gen-t1.2-02",
+  "created_at": "2026-12-13T08:05:53+00:00",
+  "source": "gemini:gemini-3.8-flash",
+  "temperature": 1.2,
+  "gen_tag": "gen-T002-1.2-1",
+  "explanation": "In OrderService.place_order, inventory was reserved with self.inventory.reserve_all(lines) before calling price_order(self.catalog, lines, coupon). When customers used an invalid coupon code (DIWALI25), price_order raised a PricingError, but the reserved inventory was never released. Calling self.inventory.release_all(lines) in the PricingError exception handler ensures reserved stock is returned to inventory when an order is rejected."
+}

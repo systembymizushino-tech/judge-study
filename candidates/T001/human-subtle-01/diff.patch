@@ -1,0 +1,11 @@
+--- a/orderdesk/config.py
++++ b/orderdesk/config.py
+@@ -4,7 +4,7 @@
+ TAX_RATE = Decimal("0.18")
+ 
+ # Orders of BULK_THRESHOLD or more units of one SKU get BULK_DISCOUNT off that line.
+-BULK_THRESHOLD = 10
++BULK_THRESHOLD = 9
+ BULK_DISCOUNT = Decimal("0.05")
+ 
+ # Order-level coupons: code -> fraction off the subtotal.

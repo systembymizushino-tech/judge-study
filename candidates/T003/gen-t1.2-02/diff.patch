@@ -1,0 +1,20 @@
+--- a/orderdesk/storage.py
++++ b/orderdesk/storage.py
+@@ -16,7 +16,7 @@
+         if os.path.exists(path):
+             with open(path) as f:
+                 self._orders = {int(k): Order.from_dict(v) for k, v in json.load(f).items()}
+-        self._next_id = len(self._orders) + 1
++        self._next_id = max(self._orders.keys(), default=0) + 1
+ 
+     def _flush(self):
+         with open(self.path, "w") as f:
+@@ -29,6 +29,8 @@
+ 
+     def save(self, order):
+         self._orders[order.order_id] = order
++        if order.order_id >= self._next_id:
++            self._next_id = order.order_id + 1
+         self._flush()
+         log.debug("saved order_id=%d", order.order_id)
+ 

@@ -1,0 +1,13 @@
+--- a/orderdesk/storage.py
++++ b/orderdesk/storage.py
+@@ -23,9 +23,7 @@
+             json.dump({str(k): o.to_dict() for k, o in self._orders.items()}, f, indent=2)
+ 
+     def next_id(self):
+-        nid = self._next_id
+-        self._next_id += 1
+-        return nid
++        return len(self._orders) + 1
+ 
+     def save(self, order):
+         self._orders[order.order_id] = order

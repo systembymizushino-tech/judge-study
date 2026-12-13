@@ -1,0 +1,11 @@
+--- a/orderdesk/orders.py
++++ b/orderdesk/orders.py
+@@ -23,6 +23,8 @@
+         except PricingError as e:
+             log.warning("order rejected customer=%s reason=%s", customer, e)
+             raise
++        finally:
++            self.inventory.release_all(lines)
+ 
+         order = Order(order_id=self.store.next_id(), customer=customer, lines=list(lines),
+                       coupon=coupon, **prices)

@@ -1,0 +1,10 @@
+--- a/orderdesk/orders.py
++++ b/orderdesk/orders.py
+@@ -21,6 +21,7 @@
+         try:
+             prices = price_order(self.catalog, lines, coupon)
+         except PricingError as e:
++            self.inventory.release_all(lines)
+             log.warning("order rejected customer=%s reason=%s", customer, e)
+             raise
+ 

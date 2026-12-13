@@ -1,0 +1,9 @@
+{
+  "task": "T001",
+  "id": "gen-t0.2-02",
+  "created_at": "2026-12-13T07:48:40+00:00",
+  "source": "gemini:gemini-3.8-flash",
+  "temperature": 0.2,
+  "explanation": "In orderdesk/pricing.py, line_total was checking `if qty > config.BULK_THRESHOLD:` instead of `if qty >= config.BULK_THRESHOLD:`. This caused orders with exactly 10 units to miss the bulk discount despite the advertised policy of '10 or more'.",
+  "gen_tag": "gen-T001-0.2-1"
+}

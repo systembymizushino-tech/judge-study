@@ -1,0 +1,11 @@
+--- a/orderdesk/storage.py
++++ b/orderdesk/storage.py
+@@ -28,6 +28,8 @@
+         return nid
+ 
+     def save(self, order):
++        if order.order_id in self._orders:
++            raise ValueError(f"order {order.order_id} already exists")
+         self._orders[order.order_id] = order
+         self._flush()
+         log.debug("saved order_id=%d", order.order_id)

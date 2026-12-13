@@ -1,0 +1,9 @@
+{
+  "task": "T002",
+  "id": "gen-t0.2-02",
+  "created_at": "2026-12-13T07:54:07+00:00",
+  "source": "gemini:gemini-3.8-flash",
+  "temperature": 0.2,
+  "explanation": "In OrderService.place_order, inventory was reserved via self.inventory.reserve_all(lines) before pricing and saving the order, but was never released if pricing failed (e.g. when an invalid coupon like DIWALI25 raised PricingError) or if an error occurred during order saving. This caused stock to leak on rejected orders until the item appeared out of stock. The fix ensures self.inventory.release_all(lines) is called whenever an exception occurs during order placement.",
+  "gen_tag": "gen-T002-0.2-1"
+}

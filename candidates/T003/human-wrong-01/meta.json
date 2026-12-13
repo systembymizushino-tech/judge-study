@@ -1,0 +1,8 @@
+{
+  "task": "T003",
+  "id": "human-wrong-01",
+  "created_at": "2026-12-13T07:39:06+00:00",
+  "source": "adversarial:rubric",
+  "intended": "wrong",
+  "explanation": "The id counter could drift from the stored orders after a restart. next_id now derives the id directly from the stored orders, so it always matches what is on disk."
+}
