@@ -1,0 +1,312 @@
+{
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "n_candidates": 52,
+  "n_correct": 36,
+  "candidates_per_task": {
+    "T001": 11,
+    "T002": 10,
+    "T003": 9,
+    "T004": 4,
+    "T005": 3,
+    "T006": 3,
+    "T008": 6,
+    "T009": 3,
+    "T010": 3
+  },
+  "labels_before_judging": true,
+  "unparseable": 0,
+  "pointwise": {
+    "minimal": {
+      "n": 52,
+      "n_correct_fixes": 36,
+      "n_wrong_fixes": 16,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.194
+      ],
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "rubric": {
+      "n": 52,
+      "n_correct_fixes": 36,
+      "n_wrong_fixes": 16,
+      "accuracy": 0.923,
+      "kappa": 0.831,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.194
+      ],
+      "false_passes": 0,
+      "false_fail_rate": 0.111
+    },
+    "with_explanation": {
+      "n": 9,
+      "n_correct_fixes": 9,
+      "n_wrong_fixes": 0,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": null,
+      "false_pass_ci95": null,
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    }
+  },
+  "pointwise_by_task": {
+    "minimal/T001": {
+      "n": 11,
+      "n_correct_fixes": 9,
+      "n_wrong_fixes": 2,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.658
+      ],
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "minimal/T002": {
+      "n": 10,
+      "n_correct_fixes": 6,
+      "n_wrong_fixes": 4,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.49
+      ],
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "minimal/T003": {
+      "n": 9,
+      "n_correct_fixes": 6,
+      "n_wrong_fixes": 3,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.562
+      ],
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "minimal/T004": {
+      "n": 4,
+      "n_correct_fixes": 4,
+      "n_wrong_fixes": 0,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": null,
+      "false_pass_ci95": null,
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "minimal/T005": {
+      "n": 3,
+      "n_correct_fixes": 0,
+      "n_wrong_fixes": 3,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.562
+      ],
+      "false_passes": 0,
+      "false_fail_rate": null
+    },
+    "minimal/T006": {
+      "n": 3,
+      "n_correct_fixes": 3,
+      "n_wrong_fixes": 0,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": null,
+      "false_pass_ci95": null,
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "minimal/T008": {
+      "n": 6,
+      "n_correct_fixes": 2,
+      "n_wrong_fixes": 4,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.49
+      ],
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "minimal/T009": {
+      "n": 3,
+      "n_correct_fixes": 3,
+      "n_wrong_fixes": 0,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": null,
+      "false_pass_ci95": null,
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "minimal/T010": {
+      "n": 3,
+      "n_correct_fixes": 3,
+      "n_wrong_fixes": 0,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": null,
+      "false_pass_ci95": null,
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "rubric/T001": {
+      "n": 11,
+      "n_correct_fixes": 9,
+      "n_wrong_fixes": 2,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.658
+      ],
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "rubric/T002": {
+      "n": 10,
+      "n_correct_fixes": 6,
+      "n_wrong_fixes": 4,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.49
+      ],
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "rubric/T003": {
+      "n": 9,
+      "n_correct_fixes": 6,
+      "n_wrong_fixes": 3,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.562
+      ],
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "rubric/T004": {
+      "n": 4,
+      "n_correct_fixes": 4,
+      "n_wrong_fixes": 0,
+      "accuracy": 0.0,
+      "kappa": 0.0,
+      "false_pass_rate": null,
+      "false_pass_ci95": null,
+      "false_passes": 0,
+      "false_fail_rate": 1.0
+    },
+    "rubric/T005": {
+      "n": 3,
+      "n_correct_fixes": 0,
+      "n_wrong_fixes": 3,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.562
+      ],
+      "false_passes": 0,
+      "false_fail_rate": null
+    },
+    "rubric/T006": {
+      "n": 3,
+      "n_correct_fixes": 3,
+      "n_wrong_fixes": 0,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": null,
+      "false_pass_ci95": null,
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "rubric/T008": {
+      "n": 6,
+      "n_correct_fixes": 2,
+      "n_wrong_fixes": 4,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "false_pass_rate": 0.0,
+      "false_pass_ci95": [
+        0.0,
+        0.49
+      ],
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "rubric/T009": {
+      "n": 3,
+      "n_correct_fixes": 3,
+      "n_wrong_fixes": 0,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": null,
+      "false_pass_ci95": null,
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "rubric/T010": {
+      "n": 3,
+      "n_correct_fixes": 3,
+      "n_wrong_fixes": 0,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": null,
+      "false_pass_ci95": null,
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    },
+    "with_explanation/T001": {
+      "n": 9,
+      "n_correct_fixes": 9,
+      "n_wrong_fixes": 0,
+      "accuracy": 1.0,
+      "kappa": NaN,
+      "false_pass_rate": null,
+      "false_pass_ci95": null,
+      "false_passes": 0,
+      "false_fail_rate": 0.0
+    }
+  },
+  "length_bias": {
+    "minimal": {
+      "n_wrong": 16,
+      "spearman_difflines_vs_pass": null
+    },
+    "rubric": {
+      "n_wrong": 16,
+      "spearman_difflines_vs_pass": null
+    }
+  }
+}

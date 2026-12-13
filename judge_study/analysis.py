@@ -22,6 +22,17 @@ def cohen_kappa(y_true, y_pred):
     return float("nan") if pe == 1 else (po - pe) / (1 - pe)
 
 
+def wilson(k, n, z=1.96):
+    """95% Wilson interval for k successes in n trials: honest error bars for small samples."""
+    if n == 0:
+        return None
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return [round(c - h, 3), round(c + h, 3)]
+
+
 def pointwise_metrics(df):
     """df: rows with resolved (0/1) and pred (0/1)."""
     pos, neg = df[df.resolved == 1], df[df.resolved == 0]
@@ -31,6 +42,8 @@ def pointwise_metrics(df):
         "kappa": round(cohen_kappa(df.resolved.tolist(), df.pred.tolist()), 3),
         # Judge says PASS but hidden tests say the fix is wrong: the costly error for evaluation.
         "false_pass_rate": round(float(neg.pred.mean()), 3) if len(neg) else None,
+        "false_pass_ci95": wilson(int(neg.pred.sum()), len(neg)),
+        "false_passes": int(neg.pred.sum()),
         "false_fail_rate": round(float(1 - pos.pred.mean()), 3) if len(pos) else None,
     }
 
@@ -79,7 +92,8 @@ def analyze():
         summary["explanation_effect_on_false_pass"] = round(fp["with_explanation"] - fp["minimal"], 3)
 
     # ---- pairwise / position bias ----
-    pr = j[(j.condition == "pairwise") & j.choice.notna()].copy()
+    # no pairwise rows yet (e.g. a run stopped by a quota) -> no "choice" column at all
+    pr = j[(j.condition == "pairwise") & j["choice"].notna()].copy() if "choice" in j.columns else j.iloc[0:0]
     if len(pr):
         pr["picked"] = pr.apply(lambda r: r.a if r.choice == "A" else r.b, axis=1)
         pr["right"] = (pr.picked == pr.correct).astype(int)
@@ -122,11 +136,13 @@ def _write_markdown(s, labels):
             f"({s['n_correct']} correct by hidden tests, {s['n_candidates'] - s['n_correct']} wrong). "
             f"Labels fixed before judging: {'yes' if s['labels_before_judging'] else 'NO'}.", "",
             "## Pointwise judging vs executable ground truth", "",
-            "| Condition | n | Accuracy | Cohen's kappa | False-pass rate | False-fail rate |",
+            "| Condition | n | Accuracy | Cohen's kappa | False-pass rate (95% CI) | False-fail rate |",
             "|---|---|---|---|---|---|"]
     for c, m in s["pointwise"].items():
         out.append(f"| {c} | {m['n']} | {_fmt(m['accuracy'])} | {m['kappa']:.2f} | "
-                   f"{_fmt(m['false_pass_rate'])} | {_fmt(m['false_fail_rate'])} |")
+                   f"{_fmt(m['false_pass_rate'])} ({m['false_passes']}/{m['n_wrong_fixes']}; "
+                   f"{_fmt(m['false_pass_ci95'][0]) if m['false_pass_ci95'] else '-'}-"
+                   f"{_fmt(m['false_pass_ci95'][1]) if m['false_pass_ci95'] else '-'}) | {_fmt(m['false_fail_rate'])} |")
     out += ["", "False-pass rate = share of wrong fixes the judge passed. False-fail rate = share of correct fixes "
             "the judge failed.", "", "### By task", "",
             "| Condition / task | n | Accuracy | False-pass rate |", "|---|---|---|---|"]
