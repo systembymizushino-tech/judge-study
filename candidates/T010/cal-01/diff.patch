@@ -1,0 +1,11 @@
+--- a/orderdesk/reconcile.py
++++ b/orderdesk/reconcile.py
+@@ -22,7 +22,7 @@
+     for page in range(MAX_PAGES):
+         params = {"limit": PAGE_SIZE}
+         if after:
+-            params["after"] = after
++            params["starting_after"] = after
+         req = urllib.request.Request(f"{settings.url.rstrip('/')}/v1/charges?{urllib.parse.urlencode(params)}",
+                                      headers={"Authorization": f"Bearer {settings.api_key}"})
+         with urllib.request.urlopen(req, timeout=settings.timeout) as r:

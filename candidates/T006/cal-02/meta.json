@@ -1,0 +1,9 @@
+{
+  "task": "T006",
+  "id": "cal-02",
+  "created_at": "2026-12-13T13:51:56+00:00",
+  "source": "gemini-calibration:gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "gen_tag": "cal-T006-271a931f-20261213T102511-t0.7",
+  "explanation": "The root cause of the intermittent test failures is that `LineCache._data` was defined as a class-level attribute rather than an instance-level attribute. Because pytest-randomly runs tests in random order, tests that initialized their own `QuoteService` with a fresh (default) `LineCache` were accidentally sharing the same global dictionary store if another test had populated it. This caused cache hits to accumulate across tests unpredictably. Moving `_data = {}` into the `__init__` method ensures each `LineCache` instance has its own isolated cache dictionary."
+}

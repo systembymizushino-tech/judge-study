@@ -1,0 +1,9 @@
+{
+  "task": "T004",
+  "id": "cal-04",
+  "created_at": "2026-12-13T13:51:56+00:00",
+  "source": "gemini-calibration:gemini-3.5-flash-lite",
+  "temperature": 1.0,
+  "gen_tag": "cal-T004-edd6604b-20261213T102432-t1.0",
+  "explanation": "The root cause of customers being charged twice for a single order was that `PaymentRecoveryJob` used a dynamic idempotency key incorporating the recovery run number (`f\"order-{order.order_id}-recovery-{n}\"`) instead of the stable idempotency key used during initial checkout (`f\"order-{order.order_id}\"`). When a transient failure or timeout occurred during checkout (such as when the connection dropped after the provider processed the charge), the order was marked `payment_pending`. When the recovery job later ran, it sent a new request with a new idempotency key, causing the provider to execute a second duplicate charge. Fixing the recovery job to use the exact same stable idempotency key (`f\"order-{order.order_id}\"`) ensures the payment provider correctly deduplicates the retry as an idempotent operation."
+}

@@ -89,6 +89,35 @@ def add_from_workspace(task, workspace, explanation, kind):
     print(f"saved {d.relative_to(config.ROOT)} ({', '.join(changed)})")
 
 
+def import_calibration(attempts_dir):
+    """Turn FixBench calibration attempts (the model's own files + explanation) into candidates.
+    Attempts that do not parse are skipped. An attempt that changes nothing is kept: a claimed fix with an empty diff
+    is a realistic wrong candidate."""
+    added = 0
+    for f in sorted(Path(attempts_dir).glob("T*.json")):
+        task = f.name.split("-")[0]
+        tag = "cal-" + f.stem
+        if any(json.loads((c / "meta.json").read_text(encoding="utf-8")).get("gen_tag") == tag for c in all_candidates()):
+            continue
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            files = d["files"]
+            if isinstance(files, str):
+                files = json.loads(files)
+            if isinstance(files, list):
+                files = {x["path"]: x["content"] for x in files}
+        except (json.JSONDecodeError, KeyError, TypeError):
+            print(f"  skipped {f.name}: unreadable")
+            continue
+        temp = float(f.stem.rsplit("-t", 1)[1])
+        d_ = _save_candidate(task, "cal", files, {"source": "gemini-calibration:gemini-3.5-flash-lite",
+                                                  "temperature": temp, "gen_tag": tag,
+                                                  "explanation": d.get("explanation", "")})
+        added += 1
+        print(f"  {d_.relative_to(config.ROOT)} <- {f.name}")
+    print(f"imported {added} calibration attempts")
+
+
 def all_candidates():
     return sorted(p for p in config.CANDIDATES.glob("T*/*") if (p / "meta.json").exists())
 

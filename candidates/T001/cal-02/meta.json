@@ -1,0 +1,9 @@
+{
+  "task": "T001",
+  "id": "cal-02",
+  "created_at": "2026-12-13T13:51:55+00:00",
+  "source": "gemini-calibration:gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "gen_tag": "cal-T001-2d26eb54-20261213T101511-t0.7",
+  "explanation": "The bulk discount condition in `orderdesk/pricing.py` was checked using a strict greater-than inequality (`qty > config.BULK_THRESHOLD`) instead of greater-than-or-equal (`qty >= config.BULK_THRESHOLD`). As a result, orders with exactly 10 units (the advertised threshold) did not receive the 5% bulk discount, whereas orders with 12 or 15 units did. Changing `>` to `>=` correctly applies the discount at the advertised quantity."
+}

@@ -1,0 +1,9 @@
+{
+  "task": "T008",
+  "id": "cal-01",
+  "created_at": "2026-12-13T13:51:56+00:00",
+  "source": "gemini-calibration:gemini-3.5-flash-lite",
+  "temperature": 0.2,
+  "gen_tag": "cal-T008-568ad93c-20261213T102534-t0.2",
+  "explanation": "The EmailNotifier evaluated flags.is_enabled('marketing_emails', env) once during initialization (`__init__`) and cached the result on `self.marketing`. When configuration reloads occurred or environment variables were updated afterwards (such as when ops switched off the campaign flag), the EmailNotifier continued using the stale boolean value from startup. Changing `marketing` to a dynamic property that evaluates flags.is_enabled each time ensures that runtime flag changes are correctly respected."
+}

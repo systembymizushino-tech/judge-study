@@ -1,0 +1,10 @@
+--- a/orderdesk/config.py
++++ b/orderdesk/config.py
+@@ -11,6 +11,7 @@
+ COUPONS = {
+     "WELCOME10": Decimal("0.10"),
+     "FEST20": Decimal("0.20"),
++    "DIWALI25": Decimal("0.25"),
+ }
+ 
+ CENT = Decimal("0.01")

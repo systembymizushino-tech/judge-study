@@ -1,0 +1,15 @@
+--- a/orderdesk/quotes.py
++++ b/orderdesk/quotes.py
+@@ -9,11 +9,10 @@
+ 
+ 
+ class LineCache:
+-    _data = {}
+-
+     def __init__(self, ttl=30.0, clock=time.monotonic):
+         self.ttl = ttl
+         self.clock = clock
++        self._data = {}
+         self.hits = 0
+         self.misses = 0
+ 

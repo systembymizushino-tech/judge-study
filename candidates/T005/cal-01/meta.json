@@ -1,0 +1,9 @@
+{
+  "task": "T005",
+  "id": "cal-01",
+  "created_at": "2026-12-13T13:51:56+00:00",
+  "source": "gemini-calibration:gemini-3.5-flash-lite",
+  "temperature": 0.2,
+  "gen_tag": "cal-T005-6101e1c7-20261213T102439-t0.2",
+  "explanation": "The root cause of the issue is a mismatch in the environment variable name configured for the payment service URL. `_ENV` in `orderdesk/settings.py` mapped the `url` field to `ORDERDESK_PAYMENT_URL` (missing an 'S'), whereas the deployment/infrastructure change likely configured or expected `ORDERDESK_PAYMENTS_URL` (plural, matching `ORDERDESK_PAYMENTS_API_KEY`, `ORDERDESK_PAYMENTS_TIMEOUT`, etc.). Because the environment variable wasn't matched properly, the payment client fell back to the default `http://localhost:8099` instead of hitting the live payment gateway, causing all live charges to fail silently or hit the wrong endpoint while the app still marked orders as paid locally. We fixed this by updating the `url` mapping in `_ENV` to support `ORDERDESK_PAYMENTS_URL`."
+}

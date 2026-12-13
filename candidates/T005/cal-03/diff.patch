@@ -1,0 +1,10 @@
+--- a/orderdesk/settings.py
++++ b/orderdesk/settings.py
+@@ -19,6 +19,7 @@
+     "api_key": "ORDERDESK_PAYMENTS_API_KEY",
+     "timeout": "ORDERDESK_PAYMENTS_TIMEOUT",
+     "max_retries": "ORDERDESK_PAYMENTS_MAX_RETRIES",
++    "backoff": "ORDERDESK_PAYMENTS_BACKOFF",
+ }
+ 
+ 

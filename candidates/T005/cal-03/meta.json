@@ -1,0 +1,9 @@
+{
+  "task": "T005",
+  "id": "cal-03",
+  "created_at": "2026-12-13T13:51:56+00:00",
+  "source": "gemini-calibration:gemini-3.5-flash-lite",
+  "temperature": 1.0,
+  "gen_tag": "cal-T005-6101e1c7-20261213T102455-t1.0",
+  "explanation": "The environment variable used for payment settings url in production was configured as `ORDERDESK_PAYMENTS_URL`, but `_ENV` in `orderdesk/settings.py` mapped it to `ORDERDESK_PAYMENT_URL` (missing the trailing 's'). Because of this mismatch, environment-based overrides for the payment URL were ignored, causing the service to fall back to its default localhost URL instead of connecting to the live payment provider endpoint configured during the infrastructure change."
+}

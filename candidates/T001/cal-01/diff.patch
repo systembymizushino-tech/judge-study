@@ -1,0 +1,11 @@
+--- a/orderdesk/pricing.py
++++ b/orderdesk/pricing.py
+@@ -16,7 +16,7 @@
+ 
+ def line_total(product, qty):
+     base = product.unit_price * qty
+-    if qty > config.BULK_THRESHOLD:
++    if qty >= config.BULK_THRESHOLD:
+         base -= base * config.BULK_DISCOUNT
+     return _money(base)
+ 

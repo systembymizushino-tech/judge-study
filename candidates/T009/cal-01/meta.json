@@ -1,0 +1,9 @@
+{
+  "task": "T009",
+  "id": "cal-01",
+  "created_at": "2026-12-13T13:51:56+00:00",
+  "source": "gemini-calibration:gemini-3.5-flash-lite",
+  "temperature": 0.2,
+  "gen_tag": "cal-T009-dd644dae-20261213T105233-t0.2",
+  "explanation": "Root cause: In `RollingRate._evict`, the window expiry check compared `now - self._events[0][0] > self.window_seconds * 1000` instead of `self.window_seconds`. Since `window_seconds` was `60.0`, multiplying by `1000` resulted in a 60,000-second (16.6 hour) window instead of a 60-second window. During the 40-minute provider outage, older successful requests from the past several hours were incorrectly retained in the rolling window, artificially diluting the failure rate below the 25% threshold and preventing the alert from firing.\n\nFix: Removed the incorrect `* 1000` multiplier in `orderdesk/metrics.py` so that events are correctly evicted after `window_seconds` (60 seconds)."
+}

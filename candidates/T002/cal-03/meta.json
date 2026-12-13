@@ -1,0 +1,9 @@
+{
+  "task": "T002",
+  "id": "cal-03",
+  "created_at": "2026-12-13T13:51:55+00:00",
+  "source": "gemini-calibration:gemini-3.5-flash-lite",
+  "temperature": 1.0,
+  "gen_tag": "cal-T002-6265dd83-20261213T101558-t1.0",
+  "explanation": "Customers tried using the 'DIWALI25' coupon from an old marketing email during checkout. Because 'DIWALI25' was missing from the `COUPONS` dictionary in `orderdesk/config.py`, `price_order` raised a `PricingError` (\"unknown coupon DIWALI25\"). In `OrderService.place_order`, stock was reserved via `self.inventory.reserve_all(lines)` *before* pricing was attempted. When pricing failed due to the unknown coupon, the exception caused the order to be rejected, but because the reservation had already occurred and the exception was a `PricingError` (not a subclass of standard exception or handled appropriately to release stock in that specific flow), the inventory for SKU-KB remained depleted despite no successful orders being placed, eventually leaving 0 inventory when customer C-3200 tried to buy. Adding 'DIWALI25' to `COUPONS` prevents the pricing error when customers attempt to use that valid/old coupon code."
+}

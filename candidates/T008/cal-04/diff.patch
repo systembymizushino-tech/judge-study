@@ -1,0 +1,9 @@
+--- a/orderdesk/notifications.py
++++ b/orderdesk/notifications.py
+@@ -35,5 +35,5 @@
+         return ok
+ 
+     def payment_delayed(self, customer, order):
+-        return self.send(f"{customer.lower()}@mail.example", f"Payment pending for order {order.order_id}",
++        return self.send(f"{customer.lower()}@mail.example", f"Payment pending for order {order.order_id},",
+                          "We could not confirm your payment yet and will retry shortly.")

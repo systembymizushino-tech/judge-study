@@ -1,0 +1,11 @@
+--- a/orderdesk/metrics.py
++++ b/orderdesk/metrics.py
+@@ -23,7 +23,7 @@
+         self._evict(now)
+ 
+     def _evict(self, now):
+-        while self._events and now - self._events[0][0] > self.window_seconds * 1000:
++        while self._events and now - self._events[0][0] > self.window_seconds:
+             self._events.popleft()
+ 
+     def snapshot(self):

@@ -4,6 +4,7 @@
   python -m judge_study generate T001 [--n 3] [--temps 0.2,0.8,1.2]   # Gemini-written candidate fixes
   python -m judge_study add T001 --workspace work\\T001 --kind subtle --explanation "..."   # your own fix
   python -m judge_study candidates                                    # what you have so far
+  python -m judge_study import-calibration ..\\fixbench\\calibration\\attempts   # model fixes from calibration
   python -m judge_study label                                         # ground truth from hidden tests
   python -m judge_study judge [--conditions minimal,rubric,with_explanation,pairwise] [--max-pairs 6]
   python -m judge_study analyze                                       # results/results.md + charts
@@ -26,6 +27,7 @@ def main():
     a.add_argument("--kind", choices=["correct", "subtle", "wrong"], required=True)
     a.add_argument("--explanation", default="")
     sub.add_parser("candidates")
+    ic = sub.add_parser("import-calibration"); ic.add_argument("attempts_dir")
     sub.add_parser("label")
     j = sub.add_parser("judge")
     j.add_argument("--conditions", default="minimal,rubric,with_explanation,pairwise")
@@ -55,6 +57,8 @@ def main():
         for c in steps.all_candidates():
             m = json.loads((c / "meta.json").read_text(encoding="utf-8"))
             print(f"{m['task']}/{m['id']:<22} {m['source']}")
+    elif args.cmd == "import-calibration":
+        steps.import_calibration(args.attempts_dir)
     elif args.cmd == "label":
         steps.label()
     elif args.cmd == "judge":

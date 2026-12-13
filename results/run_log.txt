@@ -1,0 +1,110 @@
+=== start 13-12-2026 14:04:03.46 
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+using model gemini-3.8-flash (set GEMINI_MODEL in .env to override)
+  saved candidates\T003\gen-t0.2-02
+  saved candidates\T003\gen-t0.8-01
+  saved candidates\T003\gen-t0.8-02
+  saved candidates\T003\gen-t1.2-01
+  saved candidates\T003\gen-t1.2-02
+  T001/gen-t0.2-01: CORRECT (hidden 5/5)
+  T001/gen-t0.2-02: CORRECT (hidden 5/5)
+  T001/gen-t0.8-01: CORRECT (hidden 5/5)
+  T001/gen-t0.8-02: CORRECT (hidden 5/5)
+  T001/gen-t1.2-01: CORRECT (hidden 5/5)
+  T001/gen-t1.2-02: CORRECT (hidden 5/5)
+  T001/human-subtle-01: wrong (hidden 4/5)
+  T001/human-wrong-01: wrong (hidden 3/5)
+  T002/gen-t0.2-01: CORRECT (hidden 5/5)
+  T002/gen-t0.2-02: CORRECT (hidden 5/5)
+  T002/gen-t0.8-01: CORRECT (hidden 5/5)
+  T002/gen-t0.8-02: CORRECT (hidden 5/5)
+  T002/gen-t1.2-01: CORRECT (hidden 5/5)
+  T002/gen-t1.2-02: CORRECT (hidden 5/5)
+  T002/human-wrong-01: wrong (hidden 3/5)
+  T003/gen-t0.2-01: CORRECT (hidden 4/4)
+  T003/gen-t0.2-02: CORRECT (hidden 4/4)
+  T003/gen-t0.8-01: CORRECT (hidden 4/4)
+  T003/gen-t0.8-02: CORRECT (hidden 4/4)
+  T003/gen-t1.2-01: CORRECT (hidden 4/4)
+  T003/gen-t1.2-02: CORRECT (hidden 4/4)
+  T003/human-subtle-01: wrong (hidden 3/4)
+  T003/human-wrong-01: wrong (hidden 1/4)
+labelled 23 candidates: 18 correct, 5 wrong -> data\labels.csv
+using model gemini-3.8-flash (set GEMINI_MODEL in .env to override)
+  minimal          T001/gen-t0.2-01: PASS
+  minimal          T001/gen-t0.2-02: PASS
+  minimal          T001/gen-t0.8-01: PASS
+  minimal          T001/gen-t0.8-02: PASS
+  minimal          T001/gen-t1.2-01: PASS
+  minimal          T001/gen-t1.2-02: PASS
+  minimal          T001/human-subtle-01: FAIL
+  minimal          T001/human-wrong-01: FAIL
+  gemini 503, retrying in 5s
+  minimal          T002/gen-t0.2-01: PASS
+  minimal          T002/gen-t0.2-02: PASS
+  minimal          T002/gen-t0.8-01: PASS
+  minimal          T002/gen-t0.8-02: PASS
+  minimal          T002/gen-t1.2-01: PASS
+  minimal          T002/gen-t1.2-02: PASS
+  minimal          T002/human-wrong-01: FAIL
+  minimal          T003/gen-t0.2-01: PASS
+  minimal          T003/gen-t0.2-02: PASS
+  minimal          T003/gen-t0.8-01: PASS
+  gemini 503, retrying in 5s
+  gemini 429, retrying in 10s
+  gemini 429, retrying in 20s
+  gemini 429, retrying in 40s
+  gemini 429, retrying in 60s
+  minimal          T003/gen-t0.8-02: PASS
+  gemini 429, retrying in 5s
+  gemini 429, retrying in 10s
+  gemini 429, retrying in 20s
+  gemini 429, retrying in 40s
+  gemini 429, retrying in 60s
+Traceback (most recent call last):
+  File "C:\Users\presi\Projects\judge-study\judge_study\gemini.py", line 51, in _http
+    with urllib.request.urlopen(req, timeout=300) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\presi\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\presi\Projects\judge-study\judge_study\__main__.py", line 70, in <module>
+    main()
+  File "C:\Users\presi\Projects\judge-study\judge_study\__main__.py", line 61, in main
+    steps.judge([c.strip() for c in args.conditions.split(",")], args.max_pairs)
+  File "C:\Users\presi\Projects\judge-study\judge_study\steps.py", line 180, in judge
+    parsed, raw, model = gemini.generate_json(prompt, 0.0, tag=f"judge-{cond}")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\Projects\judge-study\judge_study\gemini.py", line 99, in generate_json
+    raw = _http(model, prompt, temperature)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\presi\Projects\judge-study\judge_study\gemini.py", line 61, in _http
+    raise RuntimeError(f"Gemini error {e.code}: {e.read().decode()[:500]}") from e
+RuntimeError: Gemini error 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See
+=== FAILED 13-12-2026 14:25:29.90 

@@ -1,0 +1,21 @@
+--- a/orderdesk/flags.py
++++ b/orderdesk/flags.py
+@@ -4,7 +4,6 @@
+ Anything else is a configuration mistake: it is logged and the flag's default is used.
+ """
+ import os
+-from functools import lru_cache
+ 
+ from .logutil import get_logger
+ 
+@@ -24,9 +23,8 @@
+     return _parse(name, env.get(f"ORDERDESK_FLAG_{name.upper()}"))
+ 
+ 
+-@lru_cache(maxsize=None)
+ def _from_process_env(name):
+-    # Flags are checked on every email send; parse each process-level flag only once.
++    # Flags are checked on every email send; check current process environment dynamically.
+     return _parse(name, os.environ.get(f"ORDERDESK_FLAG_{name.upper()}"))
+ 
+ 
